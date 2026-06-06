@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clon de Pizza Edition</title>
+    <link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com/docs/doclist/images/mediatype/icon_1_document_x16.png">
+    
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: #1e1e24;
+            --accent-color: #ff5722;
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        #search-bar {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #333;
+            border-radius: 25px;
+            background-color: #222;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        #search-bar:focus {
+            border-color: var(--accent-color);
+        }
+
+        .grid-juegos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card-juego {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            border: 1px solid #2d2d35;
+        }
+
+        .card-juego:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 87, 34, 0.2);
+        }
+
+        .card-juego img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .card-juego p {
+            margin: 10px 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #game-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #game-frame {
+            width: 80%;
+            height: 80%;
+            border: 4px solid var(--accent-color);
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .btn-cerrar {
+            margin-bottom: 15px;
+            padding: 10px 25px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🍕 Arcade Edition</h1>
+        <input type="text" id="search-bar" placeholder="Buscar juego..." onkeyup="filtrarJuegos()">
+    </header>
+
+    <main class="grid-juegos" id="lista-juegos">
+        
+        <div class="card-juego" onclick="abrirJuego('https://games.crazygames.com/es/subway-surfers/index.html')">
+            <img src="https://images.crazygames.com/games/subway-surfers/cover-1657199144831.png" alt="Subway Surfers">
+            <p>Subway Surfers</p>
+        </div>
+
+        <div class="card-juego" onclick="abrirJuego('https://html5.gamedistribution.com/6900a6a339544c409de147af5f4448af/')">
+            <img src="https://img.gamedistribution.com/6900a6a339544c409de147af5f4448af-512x512.jpg" alt="Retro Bowl">
+            <p>Retro Bowl</p>
+        </div>
+
+        <div class="card-juego" onclick="abrirJuego('https://games.crazygames.com/es/slope/index.html')">
+            <img src="https://images.crazygames.com/games/slope/cover-1651586504283.png" alt="Slope">
+            <p>Slope</p>
+        </div>
+
+        <div class="card-juego" onclick="abrirJuego('https://html5.gamedistribution.com/2fa6100bfe544da7bb1946802f019f3f/')">
+            <img src="https://img.gamedistribution.com/2fa6100bfe544da7bb1946802f019f3f-512x512.jpg" alt="Crossy Road">
+            <p>Crossy Road</p>
+        </div>
+
+    </main>
+
+    <div id="game-container">
+        <button class="btn-cerrar" onclick="cerrarJuego()">✖ Cerrar Juego</button>
+        <iframe id="game-frame" src="" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        function abrirJuego(url) {
+            document.getElementById('game-frame').src = url;
+            document.getElementById('game-container').style.display = 'flex';
+        }
+
+        function cerrarJuego() {
+            document.getElementById('game-container').style.display = 'none';
+            document.getElementById('game-frame').src = '';
+        }
+
+        document.title = "Google Docs";
+
+        function filtrarJuegos() {
+            let input = document.getElementById('search-bar').value.toLowerCase();
+            let cards = document.getElementsByClassName('card-juego');
+            
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByTagName('p')[0].innerText.toLowerCase();
+                if (title.includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        window.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cerrarJuego();
+            }
+        });
+    </script>
+</body>
+</html>
